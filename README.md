@@ -1,202 +1,308 @@
 # Aqua Wonderland Management System
 
-Aqua Wonderland Management System is a C++-based management application developed to simplify and improve the daily operations of a water park. The system integrates several important management functions into one application, helping administrators manage ticket reservations, sales transactions, inventory, staff schedules, and operational reports more efficiently.
+**A C++ and MySQL-Based Water Park Management System**
 
-The project uses MySQL for database management, allowing the system to store, retrieve, update, and manage operational data.
+## Overview
 
-## Project Overview
+Aqua Wonderland Management System is a database-driven application developed using C++ and MySQL to manage the daily operations of a water park.
 
-Managing a water park involves multiple operational activities, including ticket sales, customer reservations, product sales, stock monitoring, employee scheduling, and business reporting.
+The system was developed to address common operational challenges associated with manual record-keeping, ticket reservations, sales transactions, inventory monitoring, and staff management.
 
-Aqua Wonderland provides an integrated management solution that brings these activities together in a centralized system. Instead of managing each operation separately, staff can use the system to handle different administrative tasks more efficiently.
+It integrates five main management modules and a user authentication system into one centralized application. The system supports CRUDS operations (Create, Read, Update, Delete, and Search), automated financial calculations, inventory monitoring, and report generation.
 
-## Main Modules
+The main goal is to improve operational efficiency, maintain accurate records, simplify administrative tasks, and support better management decision-making.
 
-### 1. Ticketing & Reservation Management
-Handles the management of water park tickets and customer reservations.
+## Key Features
 
-Key functions:
-- Manage ticket information.
-- Handle ticket bookings and reservations.
-- Record ticket transactions.
-- Maintain reservation records.
+### 1. User Authentication and Account Management
+- User login and authentication.
+- Admin and customer account roles.
+- Staff account creation and management.
+- User account activation and deactivation.
+- Account information stored in MySQL.
 
-### 2. Point of Sale (POS) Management
-Manages sales transactions for products and services within the water park.
+### 2. Ticketing and Reservation Management
+Manage customer information, ticket types, discounts, and ticket reservations.
 
-Key functions:
-- Record customer purchases.
-- Process sales transactions.
-- Calculate transaction totals.
-- Maintain sales records.
+Features:
+- Register and manage customer information.
+- Create new tickets with automatically generated ticket IDs.
+- Select ticket types based on age categories.
+- Apply available discounts.
+- Support walk-in and online purchase classifications.
+- View all ticket records.
+- Update ticket information.
+- Cancel tickets and record cancellation reasons.
+- Search tickets by customer name.
+- Search tickets by date range.
+- Track ticket statuses (Valid, Used, and Cancelled).
 
-### 3. Inventory Management
-Helps monitor and manage the water park's available stock.
+### 3. Point-of-Sale (POS) Management
+Manage food, beverages, merchandise, and other retail transactions.
 
-Key functions:
-- Manage inventory records.
-- Monitor product stock levels.
-- Update inventory information.
-- Support stock monitoring and control.
+Features:
+- Record product sales transactions.
+- Select products from available inventory.
+- Calculate transaction totals automatically.
+- Apply percentage-based discounts.
+- Support cash, card, and online payment methods.
+- Associate transactions with staff members.
+- Maintain sales transaction records.
+- Update inventory quantities following sales.
 
-### 4. Staff Scheduling Management
-Organizes employee schedules and work assignments.
+### 4. Inventory Management
+Monitor and manage the products and stock available within the water park.
 
-Key functions:
-- Manage staff information.
-- Create and manage staff schedules.
-- Organize employee working days and shifts.
-- Maintain staff scheduling records.
+Features:
+- Add new products.
+- View product information.
+- Update product details and stock quantities.
+- Delete products when permitted.
+- Search products by name and category.
+- Monitor available stock levels.
+- Identify low-stock products.
+- Detect out-of-stock products.
+- Calculate inventory valuation.
+- Prevent deletion of products associated with existing sales records.
 
-### 5. Reports & Analytics
-Provides an overview of operational information to support management decisions.
+### 5. Staff Management
+Manage employee information and staff-related administrative activities.
 
-Key functions:
-- Generate operational reports.
-- Review sales information.
-- Monitor inventory information.
-- Provide management insights through recorded system data.
+Features:
+- Register new staff members.
+- View staff information.
+- Update employee records.
+- Manage staff roles and departments.
+- Maintain contact information.
+- Record salary and employment information.
+- Maintain staff scheduling information.
+- Create user accounts associated with staff members.
+
+### 6. Reports and Analytics
+Generate operational and financial information to support management decisions.
+
+Features:
+- Daily revenue reports.
+- Ticket sales analysis.
+- Product sales analysis.
+- Top-selling product reports.
+- Revenue summaries.
+- Inventory valuation.
+- Stock status monitoring.
+- Customer spending and loyalty information.
+
+## Database Design
+
+The application uses MySQL as its relational database management system.
+
+Database name:
+
+`aqua_wonderland`
+
+The database contains the following main tables:
+
+| Table | Description |
+|---|---|
+| customers | Stores customer information and loyalty records. |
+| users | Stores login credentials and account roles. |
+| staff | Stores employee information and schedules. |
+| tickets | Stores ticket purchases and reservation records. |
+| ticket_types | Stores ticket categories, prices, and age ranges. |
+| discount_types | Stores available discounts and their conditions. |
+| products | Stores product details and inventory quantities. |
+| sales | Stores POS transactions and sales information. |
+| audit_log | Stores audit information about system activities. |
+
+### Database Relationships
+
+The system uses primary keys and foreign keys to maintain relationships between records.
+
+Examples:
+- A customer can have multiple ticket records.
+- Each ticket is associated with a ticket type.
+- A ticket can reference an applicable discount.
+- Each sale is associated with a product.
+- Sales transactions can be associated with staff members.
+- User accounts can be linked to customer or staff records.
+
+The database also uses generated columns to calculate transaction totals automatically.
+
+## CRUDS Operations
+
+The system implements five fundamental database operations:
+
+| Operation | Description |
+|---|---|
+| Create | Add new records to the database. |
+| Read | Retrieve and display stored records. |
+| Update | Modify existing records. |
+| Delete | Remove records when deletion rules permit. |
+| Search | Find records using specified search criteria. |
+
+These operations are used throughout the management modules to provide structured data management.
 
 ## Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| C++ | Main programming language |
-| MySQL | Relational database management |
-| XAMPP | Local database server environment |
-| MySQL Connector/C++ | Communication between C++ application and MySQL |
-| Microsoft Visual Studio | Development environment |
-| SQL | Database queries and operations |
+| C++ | Main application development language. |
+| MySQL | Relational database management. |
+| MySQL C API | Database connectivity and query execution. |
+| XAMPP | Local MySQL server environment. |
+| phpMyAdmin | Database administration and management. |
+| Microsoft Visual Studio | C++ development environment. |
+| SQL | Database creation, queries, and management. |
 
 ## System Architecture
 
-The application follows a database-driven approach:
+The system follows a centralized database architecture.
 
-1. **User Interaction:** Users interact with the system through its application interface.
-2. **Application Logic:** C++ processes user inputs and executes the required operations.
-3. **Database Connection:** MySQL Connector/C++ establishes communication between the application and the database.
-4. **Database Management:** MySQL stores and manages the system's information.
-5. **Data Retrieval:** The application retrieves stored information and displays the results to users.
+```text
+       USER
+        |
+        v
+  USER AUTHENTICATION
+        |
+        v
+  AQUA WONDERLAND
+  MANAGEMENT SYSTEM
+        |
+        v
+  C++ APPLICATION
+        |
+        +----------------------+
+        |          |           |
+        v          v           v
+     Ticketing    POS      Inventory
+        |          |           |
+        +----------+-----------+
+                   |
+                   v
+             Staff Management
+                   |
+                   v
+            Reports & Analytics
+                   |
+                   v
+             MySQL Database
+                   |
+                   v
+            Stored Records
+```
 
-## Database
-
-The system uses MySQL as its database management system.
-
-The database is responsible for storing information related to the different management modules, including:
-
-- Ticket and reservation records.
-- Sales transactions.
-- Inventory information.
-- Staff information.
-- Staff scheduling records.
-
-The database allows the application to maintain persistent records instead of relying on temporary application data.
+The C++ application communicates with the MySQL database through the MySQL C API. Database queries are used to retrieve, insert, update, and delete information according to the selected operations.
 
 ## Installation and Setup
 
 ### Prerequisites
 
-Before running the application, ensure that you have installed:
+Install the following software before running the application:
 
 - Microsoft Visual Studio
 - XAMPP
 - MySQL Server
-- MySQL Connector/C++ 
+- MySQL C API development libraries and dependencies
 
-### Step 1: Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/MrSyraf05/Aqua_Wonderland.git
 ```
 
-### Step 2: Start MySQL Server
+Navigate to the project directory:
+
+```bash
+cd Aqua_Wonderland
+```
+
+### 2. Configure MySQL
 
 1. Open XAMPP Control Panel.
 2. Start the MySQL service.
-3. Ensure that the database server is running.
+3. Open phpMyAdmin.
+4. Create or import the `aqua_wonderland` database.
 
-### Step 3: Configure the Database
+### 3. Import the Database
 
-1. Open phpMyAdmin or your preferred MySQL database management tool.
-2. Create the database required by the application.
-3. Import or execute the project's SQL database script, if provided.
-4. Configure the database connection settings in the C++ source code.
+Use the SQL database script provided with the project.
 
-Make sure the database name, username, password, hostname, and port match your local MySQL configuration.
+The script creates the database tables, relationships, indexes, views, and sample records.
 
-### Step 4: Configure MySQL Connector/C++
+Execute the SQL script using phpMyAdmin or MySQL command-line tools.
 
-Ensure that MySQL Connector/C++ is properly installed and configured in Microsoft Visual Studio.
+### 4. Configure Database Connection
 
-Configure the required:
-- Include directories.
-- Library directories.
-- Linker dependencies.
+The application uses the following database connection configuration:
 
-### Step 5: Open the Project
+| Setting | Configuration |
+|---|---|
+| Host | localhost |
+| Username | root |
+| Password | Local MySQL configuration |
+| Database | aqua_wonderland |
+| Port | 3306 |
 
-1. Navigate to the cloned repository.
-2. Open `Aqua_Wonderland.sln` using Microsoft Visual Studio.
-3. Ensure the project dependencies and database connection settings are configured.
-4. Build the solution.
-5. Run the application.
+Update the connection settings in the C++ source code if your local MySQL configuration is different.
 
-## Project Structure
+### 5. Open and Run the Application
 
-```text
-Aqua_Wonderland/
-│
-├── Aqua_Wonderland/
-│   └── Application source files
-│
-├── Aqua_Wonderland.sln
-├── .gitignore
-├── .gitattributes
-├── LICENSE.txt
-└── README.md
-```
-
-*Note: The internal source file structure may vary depending on the latest project version.*
+1. Open the project using Microsoft Visual Studio.
+2. Ensure that the MySQL C API libraries are correctly configured.
+3. Build the C++ project.
+4. Ensure the MySQL service is running.
+5. Execute the application.
 
 ## Project Objectives
 
-The main objectives of Aqua Wonderland Management System are:
+The project aims to:
 
-- To centralize different water park management operations into one application.
-- To improve the efficiency of ticketing and reservation processes.
-- To simplify sales transactions and inventory monitoring.
-- To organize employee scheduling and work assignments.
-- To maintain structured and persistent operational records.
-- To support management decisions through reports and analytics.
+- Develop an integrated water park management application.
+- Automate ticketing and reservation operations.
+- Simplify retail sales and POS transactions.
+- Improve inventory monitoring and stock management.
+- Organize staff information and scheduling.
+- Implement CRUDS database operations.
+- Perform automated financial calculations.
+- Generate reports to support management decisions.
 
 ## Future Improvements
 
-Potential improvements include:
+Potential enhancements include:
 
-- Online ticket booking and reservation.
-- Customer account management.
-- Automated low-stock notifications.
-- Advanced sales analytics and visualization.
-- Improved user interface and user experience.
-- Role-based access control for different staff members.
+- Online ticket booking through a web application.
+- QR code ticket generation and verification.
+- Online payment gateway integration.
+- Improved graphical dashboard and data visualization.
+- Automated staff attendance tracking.
+- Advanced inventory forecasting.
+- PDF and Excel report exports.
+- Mobile application integration.
+- Enhanced security and password encryption.
 
 ## Project Information
 
-| Information | Details |
+| Item | Details |
 |---|---|
 | Project Name | Aqua Wonderland Management System |
-| Project Type | Management System |
+| Project Type | Water Park Management System |
 | Programming Language | C++ |
 | Database | MySQL |
+| Database Connectivity | MySQL C API |
 | Development Environment | Microsoft Visual Studio |
-| Database Environment | XAMPP |
-| License | Apache License 2.0 |
+| Local Server | XAMPP |
+| Main Operations | CRUDS |
+| Academic Institution | Universiti Teknikal Malaysia Melaka (UTeM) |
+
+## Repository
+
+GitHub: https://github.com/MrSyraf05/Aqua_Wonderland
 
 ## License
 
-This project is licensed under the Apache License 2.0. See [LICENSE.txt](LICENSE.txt) for more information.
+This project is distributed under the Apache License 2.0. Refer to `LICENSE.txt` for further information.
 
 ---
 
-**Aqua Wonderland Management System**  
-A centralized solution for managing water park operations.
+**Aqua Wonderland Management System**
+
+*Improving Water Park Operations Through Centralized Digital Management.*
